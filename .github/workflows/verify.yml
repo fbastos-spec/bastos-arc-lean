@@ -1,0 +1,25 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the target repository at the pinned revision
+        run: |
+          git clone https://github.com/yang-mills-group/OpenAI-YM-20261028.git ../OpenAI-YM-20261028
+          cd ../OpenAI-YM-20261028
+          git checkout --detach 3456e5e75cf8d4cd558955a5c7638fba2d68f464
+          lake exe cache get
+      - name: Compile every Bastos.ARC module and check the axioms
+        run: python3 verifier.py ../OpenAI-YM-20261028 --preparer --jobs 2
