@@ -1,0 +1,1 @@
+'ARC.Etape11.vecteur_propre_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'ARC.Etape31.mesure_vide_eq_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape31.masse_vide_au_siege' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape31.masse_vide_dans_bande' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'ARC.Etape24.le_gap_est_faux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape24.le_gap_est_faux_neuf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape24.sur_leur_bloc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape24.leur_reseau_occupe_le_centre' depends on axioms: [propext, Quot.sound]
+'ARC.Etape24.leur_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

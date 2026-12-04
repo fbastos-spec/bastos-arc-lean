@@ -1,0 +1,2 @@
+'ARC.Etape1.torsion_dans_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape1.centre_de_face_vide' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'YangMills.ARC.Direct.pont_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ARC.Direct.gap_du_controle' depends on axioms: [propext, Classical.choice, Quot.sound]

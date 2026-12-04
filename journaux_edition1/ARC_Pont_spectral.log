@@ -1,0 +1,5 @@
+'YangMills.ARC.pont_depuis_lectures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ARC.retour_horloge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ARC.bande_nulle_de_poids_borne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ARC.pont_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.ARC.limite_borne' depends on axioms: [propext, Classical.choice, Quot.sound]

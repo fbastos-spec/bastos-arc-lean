@@ -1,0 +1,4 @@
+'ARC.Etape17.vide_soustrait_de_lui_meme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape17.jamais_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape17.goulot' depends on axioms: [propext, Quot.sound]
+'ARC.Etape17.sur_leur_bloc' depends on axioms: [propext, Classical.choice, Quot.sound]

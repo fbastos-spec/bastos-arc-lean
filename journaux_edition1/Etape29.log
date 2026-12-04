@@ -1,0 +1,5 @@
+'ARC.Etape29.ressort_de_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape29.angle_depuis_le_siege' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape29.omega_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape29.centre_de_SU3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape29.rien_entre' depends on axioms: [propext, Classical.choice, Quot.sound]

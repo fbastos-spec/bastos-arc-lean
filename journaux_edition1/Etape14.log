@@ -1,0 +1,2 @@
+'ARC.Etape14.vide_strictement_positif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape14.torsion_coute_a_chaque_tour' depends on axioms: [propext, Classical.choice, Quot.sound]

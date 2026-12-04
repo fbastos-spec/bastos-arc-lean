@@ -1,0 +1,10 @@
+/workspace/scratch/ac38bc2b5da2/memoire/dossier/etapes/Etape19.lean:54:58: warning: Variable name `hΔ` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ARC.Etape19.niveau_lu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape19.lecture_est_soustraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape19.niveau_efface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape19.projection_fabrique_trou_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape19.projection_efface_niveau_vide' depends on axioms: [propext, Classical.choice, Quot.sound]

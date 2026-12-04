@@ -1,0 +1,5 @@
+'ARC.Etape32.neuvieme_immobile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape32.harmonique_tourne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape32.bande_ne_lit_que_le_temps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape32.phase_effacee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape32.la_fermeture_et_leur_carre' depends on axioms: [propext, Classical.choice, Quot.sound]

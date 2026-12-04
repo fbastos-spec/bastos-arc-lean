@@ -1,0 +1,1 @@
+'ARC.Etape9.rang_fini_compact' depends on axioms: [propext, Classical.choice, Quot.sound]

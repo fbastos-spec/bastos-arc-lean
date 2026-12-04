@@ -1,0 +1,3 @@
+'ARC.Etape7.Tr_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape7.Tr_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape7.Tr_autoadjoint' depends on axioms: [propext, Classical.choice, Quot.sound]

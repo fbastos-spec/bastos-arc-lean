@@ -1,0 +1,2 @@
+'ARC.Etape13.videConstruit_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape13.gap_avec_vide_construit' depends on axioms: [propext, Classical.choice, Quot.sound]

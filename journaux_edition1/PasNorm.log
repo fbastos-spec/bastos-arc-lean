@@ -1,0 +1,3 @@
+'ARC.V4.sortie_autoadjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.V4.horsVide_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.V4.pasGardeNorm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

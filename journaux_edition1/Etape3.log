@@ -1,0 +1,4 @@
+'ARC.Etape3.miroir_sans_siege' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape3.pas_impair' depends on axioms: [propext]
+'ARC.Etape3.tours_impairs' depends on axioms: [propext]
+'ARC.Etape3.espace_pair' depends on axioms: [propext]

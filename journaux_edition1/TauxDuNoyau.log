@@ -1,0 +1,3 @@
+'ARC.TauxDuNoyau.contraction_bornee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.TauxDuNoyau.taux_explicite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.TauxDuNoyau.comparaison_taux' depends on axioms: [propext, Classical.choice, Quot.sound]

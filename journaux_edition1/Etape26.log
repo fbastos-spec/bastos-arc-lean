@@ -1,0 +1,6 @@
+'ARC.Etape26.miroir_site_occupe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape26.miroir_lien_vide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape26.miroir_lien_vide_periode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape26.le_plus_un' depends on axioms: [propext]
+'ARC.Etape26.raccord_site' depends on axioms: [propext, Quot.sound]
+'ARC.Etape26.raccord_lien' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'ARC.Etape16.croisement' depends on axioms: [propext, Quot.sound]
+'ARC.Etape16.revient_un_tour_plus_haut' depends on axioms: [propext, Quot.sound]
+'ARC.Etape16.sur_leur_bloc' depends on axioms: [propext, Classical.choice, Quot.sound]

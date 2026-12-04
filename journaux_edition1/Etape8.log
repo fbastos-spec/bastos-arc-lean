@@ -1,0 +1,1 @@
+'ARC.Etape8.norme_noyau_le' depends on axioms: [propext, Classical.choice, Quot.sound]

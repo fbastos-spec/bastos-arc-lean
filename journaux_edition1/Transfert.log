@@ -1,0 +1,5 @@
+/workspace/scratch/ac38bc2b5da2/memoire/dossier/appui/Transfert.lean:42:29: warning: `MeasureTheory.measureReal_univ_eq_one` has been deprecated: Use `MeasureTheory.probReal_univ` instead
+'ARC.Transfert.poids_cyclique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Transfert.noyau_couplage_nul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Transfert.moyenne_au_couplage_nul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Transfert.valeurs_propres_au_couplage_nul' depends on axioms: [propext, Classical.choice, Quot.sound]

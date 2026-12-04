@@ -1,0 +1,18 @@
+/workspace/scratch/ac38bc2b5da2/memoire/dossier/etapes/Etape18.lean:41:0: warning: automatically included section variable(s) unused in theorem `ARC.Etape18.paire_effacee`:
+  [DecidableEq m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/ac38bc2b5da2/memoire/dossier/etapes/Etape18.lean:46:0: warning: automatically included section variable(s) unused in theorem `ARC.Etape18.bit_de_torsion`:
+  [DecidableEq m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ARC.Etape18.parcours_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape18.paire_effacee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape18.bit_de_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape18.energie_paire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape18.tour_efface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape18.miroir_efface' depends on axioms: [propext, Classical.choice, Quot.sound]

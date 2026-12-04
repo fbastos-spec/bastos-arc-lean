@@ -1,0 +1,4 @@
+'ARC.Memoire.inversion_sous_tout_seuil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Memoire.bande_translatee_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Memoire.energies_diagonales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Memoire.plaquette_sous_tout_seuil' depends on axioms: [propext, Classical.choice, Quot.sound]

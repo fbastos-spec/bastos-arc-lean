@@ -1,0 +1,6 @@
+/workspace/scratch/ac38bc2b5da2/memoire/dossier/etapes/Etape5.lean:34:15: warning: Variable name `P` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ARC.Etape5.forme_ARC' depends on axioms: [propext, Classical.choice, Quot.sound]

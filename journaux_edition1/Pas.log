@@ -1,0 +1,2 @@
+'ARC.V4.energie_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.V4.pasGarde_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

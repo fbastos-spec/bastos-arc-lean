@@ -1,0 +1,2 @@
+'ARC.VerificationGoulot.taux_a_indices_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.VerificationGoulot.test_du_passage_uniforme' depends on axioms: [propext, Classical.choice, Quot.sound]

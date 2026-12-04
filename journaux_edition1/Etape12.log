@@ -1,0 +1,2 @@
+'ARC.Etape12.transfert_non_nul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape12.vide_positif' depends on axioms: [propext, Classical.choice, Quot.sound]

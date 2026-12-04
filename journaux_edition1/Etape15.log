@@ -1,0 +1,1 @@
+'ARC.Etape15.poutre_par_la_montee' depends on axioms: [propext, Classical.choice, Quot.sound]

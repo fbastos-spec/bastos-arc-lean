@@ -1,0 +1,1 @@
+'ARC.Etape6.transfert_contracte' depends on axioms: [propext, Classical.choice, Quot.sound]

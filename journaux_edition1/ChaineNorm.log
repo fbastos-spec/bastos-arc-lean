@@ -1,0 +1,3 @@
+'ARC.V4.gap_reunion_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.V4.gap_de_la_hierarchie_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.V4.resolution_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

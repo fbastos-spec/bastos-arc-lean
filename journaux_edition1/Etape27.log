@@ -1,0 +1,4 @@
+'ARC.Etape27.fibre_infinie_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape27.lecture_non_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape27.helice_unique' depends on axioms: [propext, Quot.sound]
+'ARC.Etape27.le_spectre_est_faux' depends on axioms: [propext, Classical.choice, Quot.sound]

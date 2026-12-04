@@ -1,0 +1,2 @@
+'ARC.Etape4.lambda_revient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape4.adresse_revient' depends on axioms: [propext, Classical.choice, Quot.sound]

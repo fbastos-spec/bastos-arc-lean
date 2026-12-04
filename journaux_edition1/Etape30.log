@@ -1,0 +1,4 @@
+'ARC.Etape30.gap_lu_depuis_le_siege' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape30.vide_ne_bouge_pas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape30.demi_sans_adresse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape30.le_gap_est_lu_depuis_le_siege' depends on axioms: [propext, Classical.choice, Quot.sound]

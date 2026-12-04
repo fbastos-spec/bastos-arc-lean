@@ -1,0 +1,2 @@
+'ARC.Etape2.re_trace_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape2.siege_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'ARC.Etape22.wilson_est_un_carre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape22.demi_tour_retourne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape22.carre_jette_le_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape22.le_bit_existe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.Etape22.wilson_sous_chaque_tour' depends on axioms: [propext, Classical.choice, Quot.sound]

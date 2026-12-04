@@ -1,0 +1,3 @@
+'ARC.V4.OrbiteNorm.hors_vide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.V4.lectureNorm_bornee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ARC.V4.controle_du_pas_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
