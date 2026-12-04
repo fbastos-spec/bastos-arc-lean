@@ -1,5 +1,7 @@
 # Bastos.ARC · Yang–Mills, Torsion and the Gap
 
+[![Lean verification](https://github.com/fbastos-spec/bastos-arc-lean/actions/workflows/verify.yml/badge.svg)](https://github.com/fbastos-spec/bastos-arc-lean/actions/workflows/verify.yml)
+
 **Filipe Bastos** · ARC, Architecture de la Cohérence Relationnelle · [bastosfilipe.com](https://bastosfilipe.com) · ORCID [0009-0003-6671-1323](https://orcid.org/0009-0003-6671-1323) · CC BY 4.0
 
 Lean 4 proofs written on the very definitions of the public repository
