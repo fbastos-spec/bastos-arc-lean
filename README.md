@@ -18,16 +18,22 @@ checked for every declaration listed in `controle_noms.txt`.
 The gap never existed. It is neither proved nor refuted inside the received framework: that framework
 manufactures it. The steps show, on the repository's own definitions, where it is made:
 
-| Step | Lean declaration | What it shows |
-|---|---|---|
-| 0 | `Bastos.ARC.FigureFondamentale.tsirelson_sans_hilbert` | The founding figure: two circles and a square; the Wilson profile is ½ of a squared oriented chord; Tsirelson's 2√2 without Hilbert space, attained on the square's diagonals |
-| 14 | `Bastos.ARC.Etape14.torsion_coute_a_chaque_tour` | Strict contraction off the vacuum at fixed indices: torsion costs at each turn |
-| 22, 27 | `wilson_est_un_carre`, `fibre_infinie_wilson` | The Wilson energy is a square: it discards the turn and the sign; every value has infinitely many lifted angles |
-| 25, 26 | `neuf_ecrit_zero`, `raccord_lien` | 9 written as 0 seats the fixed point of the site mirror on an address; the repository's own link cut has none |
-| 28 | `Bastos.ARC.Etape28.le_gap_n_a_jamais_existe` | Assembly of the contradictions (seven fields) |
-| 30 | `gap_lu_depuis_le_siege` | `Gap T` is, word for word, a band read from the fixed point of the site mirror |
-| 31 | `mesure_vide_eq_dirac` | Under W0–W2 the whole vacuum spectral measure sits at that point: μ_Ω = δ₀ |
-| 32 | `phase_effacee`, `bande_ne_lit_que_le_temps` | The spectral measure is a square that discards the global phase; the band reads only the time axis; on the ring of nine, the ninth harmonic is motionless |
+- **Step 0** · The founding figure: two circles and a square; the Wilson profile is ½ of a squared oriented chord; Tsirelson's 2√2 without Hilbert space, attained on the square's diagonals  
+  `Bastos.ARC.FigureFondamentale.tsirelson_sans_hilbert`
+- **Step 14** · Strict contraction off the vacuum at fixed indices: torsion costs at each turn  
+  `Bastos.ARC.Etape14.torsion_coute_a_chaque_tour`
+- **Step 22, 27** · The Wilson energy is a square: it discards the turn and the sign; every value has infinitely many lifted angles  
+  `wilson_est_un_carre`, `fibre_infinie_wilson`
+- **Step 25, 26** · 9 written as 0 seats the fixed point of the site mirror on an address; the repository's own link cut has none  
+  `neuf_ecrit_zero`, `raccord_lien`
+- **Step 28** · Assembly of the contradictions (seven fields)  
+  `Bastos.ARC.Etape28.le_gap_n_a_jamais_existe`
+- **Step 30** · `Gap T` is, word for word, a band read from the fixed point of the site mirror  
+  `gap_lu_depuis_le_siege`
+- **Step 31** · Under W0–W2 the whole vacuum spectral measure sits at that point: μ_Ω = δ₀  
+  `mesure_vide_eq_dirac`
+- **Step 32** · The spectral measure is a square that discards the global phase; the band reads only the time axis; on the ring of nine, the ninth harmonic is motionless  
+  `phase_effacee`, `bande_ne_lit_que_le_temps`
 
 The memoir that goes with these files:
 [English PDF](https://bastosfilipe.com/arc/dossiers/Yang_Mills_torsion_and_the_gap_v1_0_en.pdf) ·
