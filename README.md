@@ -1,6 +1,6 @@
 # Bastos.ARC · Yang–Mills, Torsion and the Gap
 
-**Filipe Bastos** · ARC, Architecture de la Cohérence Relationnelle · [bastosfilipe.com](https://bastosfilipe.com) · CC BY 4.0
+**Filipe Bastos** · ARC, Architecture de la Cohérence Relationnelle · [bastosfilipe.com](https://bastosfilipe.com) · ORCID [0009-0003-6671-1323](https://orcid.org/0009-0003-6671-1323) · CC BY 4.0
 
 Lean 4 proofs written on the very definitions of the public repository
 [`yang-mills-group/OpenAI-YM-20261028`](https://github.com/yang-mills-group/OpenAI-YM-20261028)
