@@ -78,16 +78,15 @@ proc = subprocess.run([lean, str(requete)], cwd=repo, env=env, text=True,
 if proc.returncode:
     raise SystemExit(proc.stdout)
 resultats = {}
-for ligne in proc.stdout.splitlines():
-    m = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]", ligne)
-    if m:
-        resultats[m[1]] = set(m[2].split(", "))
-    else:
-        m = re.fullmatch(r"'([^']+)' does not depend on any axioms", ligne)
-        if m:
-            resultats[m[1]] = set()
+texte = " ".join(proc.stdout.split())  # Lean coupe les longues lignes : on les recolle
+for m in re.finditer(r"'([^']+)' depends on axioms: \[([^\]]*)\]", texte):
+    resultats[m[1]] = {a.strip() for a in m[2].split(",") if a.strip()}
+for m in re.finditer(r"'([^']+)' does not depend on any axioms", texte):
+    resultats[m[1]] = set()
 if set(resultats) != set(noms):
-    raise SystemExit("Contrôle incomplet. Consulter Controle.log.")
+    manquants = sorted(set(noms) - set(resultats))
+    raise SystemExit("Contrôle incomplet. Noms sans réponse : " + ", ".join(manquants)
+                     + "\n" + proc.stdout[-4000:])
 autorises = {"propext", "Classical.choice", "Quot.sound"}
 for nom, axiomes in resultats.items():
     if axiomes - autorises:
