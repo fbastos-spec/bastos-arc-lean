@@ -30,9 +30,9 @@ def license : String := "CC BY 4.0"
 def signature : String := author ++ " · " ++ work ++ " · " ++ site ++ " · ORCID 0009-0003-6671-1323 · " ++ license
 
 -- French names kept as aliases (cited in the memoir and earlier documents).
-alias auteur := author
-alias oeuvre := work
-alias licence := license
+def auteur : String := author
+def oeuvre : String := work
+def licence : String := license
 
 end Bastos.ARC
 
