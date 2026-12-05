@@ -5,7 +5,7 @@ Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
 ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
 Compiled with Lean 4.32.0, Mathlib 81a5d257.
 -/
-import ReadingsNorm
+import LecturesNorm
 noncomputable section
 namespace Bastos.ARC.V4
 open YangMills YangMills.ARC.Direct

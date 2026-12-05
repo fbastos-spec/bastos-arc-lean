@@ -5,7 +5,7 @@
 a257064787d55fa33147d835459a6bb8dcac7ea01030182da1e65cf171ee3148  ./appui/ARC_Pont_spectral.lean
 c33aa2c4c58b8d1d571dadbbe4b692060e615058bf76d18455c9dce94826cd8a  ./appui/ARC_Resolution_Directe.lean
 a7f861d390625d4ae1678dd31cd441d1785c13b35cbca0672e506a7fd337ab49  ./appui/BastosARC.lean
-40148c40cd12261aa9099e3ddd9e002360766244813c3863c384e4d9de01bc0d  ./appui/ChaineNorm.lean
+423bb7bf05826572ddd2a99abc74fd9344dbce8da1e21f024fddeefa5411ad00  ./appui/ChaineNorm.lean
 e58dcc793ebfc0ca9d726a1925f673f6cf685ab87423f7380fd48daf9bc64a0d  ./appui/LecturesNorm.lean
 05b4581ed14d7b7cf656696a9eb97944c9777902d1ce19095cee48faf2f95559  ./appui/Pas.lean
 29a0b618460c1211e8a4e7deb1aaf278f247fd76b37d93170c244897b9def5c8  ./appui/PasNorm.lean
