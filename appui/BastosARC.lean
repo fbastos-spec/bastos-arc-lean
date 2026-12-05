@@ -1,32 +1,38 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
 -/
 
 /-!
-# Bastos.ARC : la signature
+# Bastos.ARC: the signature
 
-Tous les théorèmes de cette édition sont rangés sous l'espace de noms `Bastos.ARC`.
-Pour afficher la signature dans Lean : `#eval Bastos.ARC.signature`.
+Every theorem of this edition lives under the namespace `Bastos.ARC`.
+To display the signature in Lean: `#eval Bastos.ARC.signature`.
 -/
 
 namespace Bastos.ARC
 
-/-- L'auteur. -/
-def auteur : String := "Filipe Bastos"
+/-- The author. -/
+def author : String := "Filipe Bastos"
 
-/-- L'œuvre. -/
-def oeuvre : String := "ARC, Architecture de la Cohérence Relationnelle"
+/-- The work. -/
+def work : String := "ARC, Architecture of Relational Coherence"
 
-/-- Le site du corpus. -/
+/-- The website of the corpus. -/
 def site : String := "https://bastosfilipe.com"
 
-/-- La licence. -/
-def licence : String := "CC BY 4.0"
+/-- The license. -/
+def license : String := "CC BY 4.0"
 
-/-- La signature complète. -/
-def signature : String := auteur ++ " · " ++ oeuvre ++ " · " ++ site ++ " · " ++ licence
+/-- The full signature. -/
+def signature : String := author ++ " · " ++ work ++ " · " ++ site ++ " · ORCID 0009-0003-6671-1323 · " ++ license
+
+-- French names kept as aliases (cited in the memoir and earlier documents).
+alias auteur := author
+alias oeuvre := work
+alias licence := license
 
 end Bastos.ARC
 

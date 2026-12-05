@@ -1,34 +1,35 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
-Formalisation assistée : Claude (Anthropic) et OpenAI Codex ; compilation Lean 4.32.0, Mathlib 81a5d257.
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+Compiled with Lean 4.32.0, Mathlib 81a5d257.
 -/
 /-
-  Étape 25 du plan : le 0 du 9 et le 4,5 sont le même, à deux niveaux.
-  Filipe Bastos, corpus ARC, 3 décembre 2026, CC BY 4.0.
-  Dépôt yang-mills-group/OpenAI-YM-20261028, révision 3456e5e, Lean 4.32.
+  Step 25 of the plan: the 0 of the 9 and the 4.5 are the same, at two levels.
+  Filipe Bastos, ARC corpus, 3 December 2026, CC BY 4.0.
+  Repository yang-mills-group/OpenAI-YM-20261028, revision 3456e5e, Lean 4.32.
 
-  Pièce du corpus : la figure fondamentale. Le cercle est le 9, la clôture ; son centre
-  est 4,5, la moitié du 9 ; les huit positions sont sur le cercle. Le miroir est
-  a ↦ 9 − a ; son point fixe est le centre.
+  Piece of the corpus: the Founding Figure. The circle is the 9, the closure; its centre
+  is 4.5, half of 9; the eight positions are on the circle. The mirror is
+  a ↦ 9 − a; its fixed point is the centre.
 
-  Le lien que Sol a demandé, écrit dans leurs objets : leur 0 est le point fixe de leur
-  miroir. Quand on écrit le 9 comme 0, le miroir a ↦ 9 − a devient a ↦ −a, et son point
-  fixe passe du centre (4,5, sans adresse) à 0 (une adresse). Le 0 du 9 et le 4,5 sont
-  le même point : le centre, rabattu sur la clôture.
-  (a) `miroir_sans_point_fixe` : dans la grille, a + a = 9 n'a pas de solution entière ;
-      le centre du miroir n'a pas d'adresse.
-  (b) `neuf_ecrit_zero` : le 9 écrit comme 0 (Fin 9 = ZMod 9), −a = a exactement en a = 0 ;
-      le centre du miroir est devenu le 0.
-  (c) `leur_site_deux_centres` : sur leur site ZMod l, avec l multiple de 4 (étape 3),
-      −c = c a deux solutions, 0 et le point opposé, c ≠ 0 : le centre a une adresse, et le
-      0 en est une autre. Leur réseau loge le centre deux fois.
-  (d) leur vide est posé à 0 (étape 17), c'est-à-dire au point fixe de leur miroir.
-  Leur gap se mesure donc depuis le centre rabattu ; dans la grille, ce centre n'a pas
-  d'adresse (étape 24).
+  The link Sol asked for, written in their objects: their 0 is the fixed point of their
+  mirror. When 9 is written as 0, the mirror a ↦ 9 − a becomes a ↦ −a, and its fixed
+  point moves from the centre (4.5, without address) to 0 (an address). The 0 of the 9 and the 4.5 are
+  the same point: the centre, folded onto the closure.
+  (a) `mirror_without_fixed_point`: on the grid, a + a = 9 has no integer solution;
+      the centre of the mirror has no address.
+  (b) `nine_written_zero`: with 9 written as 0 (Fin 9 = ZMod 9), −a = a exactly at a = 0;
+      the centre of the mirror has become the 0.
+  (c) `their_site_two_centres`: on their site ZMod l, with l a multiple of 4 (step 3),
+      −c = c has two solutions, 0 and the opposite point, c ≠ 0: the centre has an address, and the
+      0 is another. Their lattice houses the centre twice.
+  (d) their vacuum is set at 0 (step 17), that is, at the fixed point of their mirror.
+  Their gap is therefore measured from the folded centre; on the grid, that centre has no
+  address (step 24).
 
-  Rien n'est mis en hypothèse. Sol corrige les preuves, jamais les énoncés.
+  Nothing is assumed. Sol corrects the proofs, never the statements.
 -/
 import Etape24
 
@@ -36,15 +37,15 @@ noncomputable section
 namespace Bastos.ARC.Etape25
 open YM YM.Cells
 
-/-- (a) Le centre du miroir de la grille n'a pas d'adresse. -/
-theorem miroir_sans_point_fixe : ¬ ∃ a : ℕ, a + a = 9 := by
+/-- (a) The centre of the mirror of the grid has no address. -/
+theorem mirror_without_fixed_point : ¬ ∃ a : ℕ, a + a = 9 := by
   rintro ⟨a, h⟩; omega
 
-/-- (b) Le 9 écrit comme 0 : le point fixe du miroir devient le 0. -/
-theorem neuf_ecrit_zero : ∀ a : ZMod 9, -a = a ↔ a = 0 := by decide
+/-- (b) 9 written as 0: the fixed point of the mirror becomes the 0. -/
+theorem nine_written_zero : ∀ a : ZMod 9, -a = a ↔ a = 0 := by decide
 
-/-- (c) Sur leur site de période 4k : le miroir a un point fixe non nul, le centre. -/
-theorem leur_site_deux_centres (k : ℕ) (hk : 0 < k) :
+/-- (c) On their site of period 4k: the mirror has a nonzero fixed point, the centre. -/
+theorem their_site_two_centres (k : ℕ) (hk : 0 < k) :
     ∃ c : ZMod (4 * k), c ≠ 0 ∧ -c = c := by
   haveI : NeZero (4 * k) := ⟨by omega⟩
   refine ⟨((2 * k : ℕ) : ZMod (4 * k)), ?_, ?_⟩
@@ -55,17 +56,23 @@ theorem leur_site_deux_centres (k : ℕ) (hk : 0 < k) :
   · rw [neg_eq_iff_add_eq_zero, ← Nat.cast_add,
       show 2 * k + 2 * k = 4 * k by omega, ZMod.natCast_self]
 
-/-- (c) sur leur calendrier : la période est 4k (étape 3, espace_pair). -/
-theorem sur_leur_periode (S : Schedule) (p : ℕ) :
+/-- (c) on their schedule: the period is 4k (step 3, even_space). -/
+theorem on_their_period (S : Schedule) (p : ℕ) :
     ∃ k, 0 < k ∧ (S.period p).val = 4 * k ∧
       ∃ c : ZMod (4 * k), c ≠ 0 ∧ -c = c := by
-  obtain ⟨k, hk⟩ := Bastos.ARC.Etape3.espace_pair S p
+  obtain ⟨k, hk⟩ := Bastos.ARC.Etape3.even_space S p
   have hpos := (S.period p).pos
-  refine ⟨k, by omega, hk, leur_site_deux_centres k (by omega)⟩
+  refine ⟨k, by omega, hk, their_site_two_centres k (by omega)⟩
+
+-- French names kept as aliases (cited in the memoir and earlier documents).
+alias miroir_sans_point_fixe := mirror_without_fixed_point
+alias neuf_ecrit_zero := nine_written_zero
+alias leur_site_deux_centres := their_site_two_centres
+alias sur_leur_periode := on_their_period
 
 end Bastos.ARC.Etape25
 
-#print axioms Bastos.ARC.Etape25.miroir_sans_point_fixe
-#print axioms Bastos.ARC.Etape25.neuf_ecrit_zero
-#print axioms Bastos.ARC.Etape25.leur_site_deux_centres
-#print axioms Bastos.ARC.Etape25.sur_leur_periode
+#print axioms Bastos.ARC.Etape25.mirror_without_fixed_point
+#print axioms Bastos.ARC.Etape25.nine_written_zero
+#print axioms Bastos.ARC.Etape25.their_site_two_centres
+#print axioms Bastos.ARC.Etape25.on_their_period

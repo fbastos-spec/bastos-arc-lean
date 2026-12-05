@@ -1,24 +1,25 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
-Formalisation assistée : Claude (Anthropic) et OpenAI Codex ; compilation Lean 4.32.0, Mathlib 81a5d257.
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+Compiled with Lean 4.32.0, Mathlib 81a5d257.
 -/
 /-
-  Étape 10b du plan : le transfert est compact.
-  Filipe Bastos, corpus ARC, 3 décembre 2026, CC BY 4.0.
-  Dépôt yang-mills-group/OpenAI-YM-20261028, révision 3456e5e, Lean 4.32.
-  Assemble les étapes 7, 8, 9 et 10a, toutes acceptées.
+  Step 10b of the plan: the transfer is compact.
+  Filipe Bastos, ARC corpus, 3 December 2026, CC BY 4.0.
+  Repository yang-mills-group/OpenAI-YM-20261028, revision 3456e5e, Lean 4.32.
+  Assembles steps 7, 8, 9 and 10a, all accepted.
 
   Argument.
-  1. `sortie C N p f x = ∫ y, heat a β x y * f y ∂μ` (Transfert.lean, `transfert`), avec un
-     noyau continu sur Leaf × Leaf (`heat_cont`), et Leaf compact.
-  2. Pour ε = 1/(k+1), l'étape 10a donne une somme K_k = Σ_j u_j(x) v_j(y), à ε près de heat
-     uniformément.
-  3. L'opérateur T_k de noyau K_k envoie f sur Σ_j (∫ v_j f dμ) · u_j : son image tient dans
-     l'espace engendré par les u_j (vus dans L²). Il est donc compact (étape 9).
-  4. ‖Tr − T_k‖ ≤ ε, par l'étape 8 appliquée au noyau heat − K_k.
-  5. T_k → Tr en norme ; une limite d'opérateurs compacts est compacte
+  1. `output C N p f x = ∫ y, heat a β x y * f y ∂μ` (Transfert.lean, `transfer`), with a
+     continuous kernel on Leaf × Leaf (`heat_cont`), and Leaf compact.
+  2. For ε = 1/(k+1), step 10a gives a sum K_k = Σ_j u_j(x) v_j(y), within ε of heat
+     uniformly.
+  3. The operator T_k with kernel K_k sends f to Σ_j (∫ v_j f dμ) · u_j: its image fits in
+     the span of the u_j (seen in L²). It is therefore compact (step 9).
+  4. ‖Tr − T_k‖ ≤ ε, by step 8 applied to the kernel heat − K_k.
+  5. T_k → Tr in norm; a limit of compact operators is compact
      (`isCompactOperator_of_tendsto`).
 -/
 import Etape7
@@ -33,24 +34,24 @@ open YangMills MeasureTheory Bastos.ARC.V4
 open YM.Slice Filter
 open scoped Topology ENNReal ComplexConjugate
 
-/-- Une ligne continue du noyau multiplie un état L² en une fonction intégrable. -/
-private theorem ligne_integrable {X : Type*} [TopologicalSpace X] [CompactSpace X]
+/-- A continuous row of the kernel times an L² state is an integrable function. -/
+private theorem row_integrable {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
     (v : C(X, ℂ)) (f : Lp ℂ 2 μ) : Integrable (fun y => v y * f y) μ :=
   ((Lp.memLp f).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)).bdd_mul
     v.continuous.aestronglyMeasurable (Eventually.of_forall v.norm_coe_le_norm)
 
-/-- À précision fixée, la somme de produits fournit un opérateur compact
-    dont l'écart au transfert est contrôlé dans la norme d'opérateur. -/
+/-- At fixed precision, the sum of products gives a compact operator
+    whose distance to the transfer is controlled in operator norm. -/
 private theorem approximation {g : GaugeGroup} (C : YM.Family g.core) (N p : ℕ)
     (hb : 0 ≤ C.beta N p) (ε : ℝ) (hε : 0 < ε) :
-    ∃ A : Etat C N p →L[ℂ] Etat C N p, IsCompactOperator A ∧
+    ∃ A : States C N p →L[ℂ] States C N p, IsCompactOperator A ∧
       ‖Bastos.ARC.Etape7.Tr C N p hb - A‖ ≤ ε := by
   classical
   let X := Leaf g.core YM.timeAxis (C.side N p)
   let μ := mu C N p
   let K : C(X × X, ℂ) := ⟨fun z => heat YM.timeAxis (C.beta N p) z.1 z.2, heat_cont _ _⟩
-  obtain ⟨m, u, v, huv⟩ := Bastos.ARC.Etape10a.approche_par_produits K ε hε
+  obtain ⟨m, u, v, huv⟩ := Bastos.ARC.Etape10a.approx_by_products K ε hε
   let J : C(X, ℂ) →L[ℂ] Lp ℂ 2 μ := ContinuousMap.toLp 2 μ ℂ
   let c (j : Fin m) := innerSL ℂ (J (star (v j)))
   have coef (j : Fin m) (f : Lp ℂ 2 μ) : c j f = ∫ y, v j y * f y ∂μ := by
@@ -65,7 +66,7 @@ private theorem approximation {g : GaugeGroup} (C : YM.Family g.core) (N p : ℕ
   let A := J.comp B
   have expand (f : Lp ℂ 2 μ) : B f = ∑ j, (c j f) • u j := by
     simp [B, sum_apply]
-  refine ⟨A, Bastos.ARC.Etape9.rang_fini_compact A m (fun j => J (u j)) ?_, ?_⟩
+  refine ⟨A, Bastos.ARC.Etape9.finite_rank_compact A m (fun j => J (u j)) ?_, ?_⟩
   · intro f
     change J (B f) ∈ _
     rw [expand, map_sum]
@@ -87,7 +88,7 @@ private theorem approximation {g : GaugeGroup} (C : YM.Family g.core) (N p : ℕ
       intro j _
       rw [integral_const_mul, mul_comm]
     · intro j _
-      exact (ligne_integrable μ (v j) f).const_mul _
+      exact (row_integrable μ (v j) f).const_mul _
   apply ContinuousLinearMap.opNorm_le_bound _ hε.le
   intro f
   let D (x y : X) := K (x,y) - S x y
@@ -104,20 +105,20 @@ private theorem approximation {g : GaugeGroup} (C : YM.Family g.core) (N p : ℕ
     change (∫ y, K (x,y) * f y ∂μ) - (∫ y, S x y * f y ∂μ) = _
     have row : Continuous (fun y : X => (x,y)) := continuous_const.prodMk continuous_id
     have hKx : Integrable (fun y => K (x,y) * f y) μ :=
-      ligne_integrable μ ⟨_, K.continuous.comp row⟩ f
+      row_integrable μ ⟨_, K.continuous.comp row⟩ f
     have hSx : Integrable (fun y => S x y * f y) μ :=
-      ligne_integrable μ ⟨_, hS.comp row⟩ f
+      row_integrable μ ⟨_, hS.comp row⟩ f
     rw [← integral_sub hKx hSx]
     apply integral_congr_ae
     filter_upwards with y
     exact (sub_mul _ _ _).symm
-  have he := Bastos.ARC.Etape8.norme_noyau_le μ D hD ε hε.le huv f
+  have he := Bastos.ARC.Etape8.kernel_norm_le μ D hD ε hε.le huv f
   rw [Lp.norm_def, eLpNorm_congr_ae rep]
   have hfinite : ENNReal.ofReal ε * ‖f‖ₑ ≠ ⊤ := by finiteness
   simpa [ENNReal.toReal_mul, hε.le] using ENNReal.toReal_mono hfinite he
 
-/-- Le transfert est un opérateur compact. -/
-theorem transfert_compact {g : GaugeGroup} (C : YM.Family g.core) (N p : ℕ)
+/-- The transfer is a compact operator. -/
+theorem transfer_compact {g : GaugeGroup} (C : YM.Family g.core) (N p : ℕ)
     (hb : 0 ≤ C.beta N p) : IsCompactOperator (Bastos.ARC.Etape7.Tr C N p hb) := by
   let δ (k : ℕ) : ℝ := 1 / ((k : ℝ) + 1)
   have hδ (k : ℕ) : 0 < δ k := by dsimp [δ]; positivity
@@ -129,6 +130,10 @@ theorem transfert_compact {g : GaugeGroup} (C : YM.Family g.core) (N p : ℕ)
   rw [norm_sub_rev]
   exact bound k
 
+-- French names kept as aliases (cited in the memoir and earlier documents).
+alias ligne_integrable := row_integrable
+alias transfert_compact := transfer_compact
+
 end Bastos.ARC.Etape10b
 
-#print axioms Bastos.ARC.Etape10b.transfert_compact
+#print axioms Bastos.ARC.Etape10b.transfer_compact

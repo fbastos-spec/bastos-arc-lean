@@ -1,60 +1,61 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
-Formalisation assistée : Claude (Anthropic) et OpenAI Codex ; compilation Lean 4.32.0, Mathlib 81a5d257.
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+Compiled with Lean 4.32.0, Mathlib 81a5d257.
 -/
 /-
-  Étape 26 du plan : leurs deux miroirs, et le +1 qui les sépare.
-  Filipe Bastos, corpus ARC, 3 décembre 2026, CC BY 4.0.
-  Dépôt yang-mills-group/OpenAI-YM-20261028, révision 3456e5e, Lean 4.32.
+  Step 26 of the plan: their two mirrors, and the +1 that separates them.
+  Filipe Bastos, ARC corpus, 3 December 2026, CC BY 4.0.
+  Repository yang-mills-group/OpenAI-YM-20261028, revision 3456e5e, Lean 4.32.
 
-  Adresses dans la bibliothèque de l'auteur :
-  - ETAT_Yang_Mills_2026-12-01, couche 3, le repli : t ↔ 9 − t, sans tranche fixe ;
-    deux plans, entre 4 et 5 et entre 8 et 1 ;
-  - Yang_Mills_le_revirement_2026-12-02, §3 : leur origine par `ZMod.valMinAbs` pose le 0
-    sur un site, à la place du centre vide 4,5 ;
-  - règle de l'auteur : le 0 et le + 1 (« il ne s'ajoute jamais, il revient »).
+  Addresses in the author's library:
+  - ETAT_Yang_Mills_2026-12-01, layer 3, the fold: t ↔ 9 − t, with no fixed slice;
+    two planes, between 4 and 5 and between 8 and 1;
+  - Yang_Mills_le_revirement_2026-12-02, §3: their origin through `ZMod.valMinAbs` places the 0
+    on a site, in place of the empty centre 4.5;
+  - the author's rule: the 0 and the + 1 (« it never adds, it returns »).
 
-  Leur code (Cut.lean, `reflect_here`, relevé par Sol) : en coordonnée centrée r,
-  - la coupe site agit par r ↦ −r ;
-  - la coupe link agit par r ↦ −1 − r.
-  (a) `miroir_site_occupe` : r ↦ −r a deux points fixes, 0 et 2k : le centre occupé.
-  (b) `miroir_lien_vide` : r ↦ −1 − r n'a aucun point fixe : c'est le repli de l'auteur,
-      sans tranche fixe, le centre vide.
-  (c) `le_plus_un` : −1 − r = (−r) − 1. Les deux miroirs diffèrent d'une unité. Le +1
-      décide si le centre est vide ou occupé. Leur vide est posé au point fixe du miroir
-      site, le 0 (étapes 17, 25) ; le miroir lien, celui de l'auteur, n'en a pas.
+  Their code (Cut.lean, `reflect_here`, read by Sol): in centred coordinate r,
+  - the site cut acts by r ↦ −r;
+  - the link cut acts by r ↦ −1 − r.
+  (a) `site_mirror_occupied`: r ↦ −r has two fixed points, 0 and 2k: the occupied centre.
+  (b) `link_mirror_empty`: r ↦ −1 − r has no fixed point: this is the author's fold,
+      with no fixed slice, the empty centre.
+  (c) `the_plus_one`: −1 − r = (−r) − 1. The two mirrors differ by one unit. The +1
+      decides whether the centre is empty or occupied. Their vacuum is set at the fixed point of the
+      site mirror, the 0 (steps 17, 25); the link mirror, the author's, has none.
 
-  Rien n'est mis en hypothèse. Sol corrige les preuves, jamais les énoncés.
+  Nothing is assumed. Sol corrects the proofs, never the statements.
 -/
 import Etape1
 import Etape25
 
 namespace Bastos.ARC.Etape26
 
-/-- (a) Le miroir site : deux points fixes, 0 et le point opposé. -/
-theorem miroir_site_occupe (k : ℕ) (hk : 0 < k) :
+/-- (a) The site mirror: two fixed points, 0 and the opposite point. -/
+theorem site_mirror_occupied (k : ℕ) (hk : 0 < k) :
     -(0 : ZMod (4 * k)) = 0 ∧ ∃ c : ZMod (4 * k), c ≠ 0 ∧ -c = c :=
-  ⟨neg_zero, Bastos.ARC.Etape25.leur_site_deux_centres k hk⟩
+  ⟨neg_zero, Bastos.ARC.Etape25.their_site_two_centres k hk⟩
 
-/-- (b) Le miroir lien : aucun point fixe. Le centre est vide. -/
-theorem miroir_lien_vide (l : ℕ) (hl : 2 ∣ l) (r : ZMod l) : -1 - r ≠ r := by
+/-- (b) The link mirror: no fixed point. The centre is empty. -/
+theorem link_mirror_empty (l : ℕ) (hl : 2 ∣ l) (r : ZMod l) : -1 - r ≠ r := by
   intro h
-  apply Bastos.ARC.Etape1.centre_de_face_vide l hl r (-1)
+  apply Bastos.ARC.Etape1.face_centre_empty l hl r (-1)
   linear_combination -h
 
-/-- (b) sur leur période 4k. -/
-theorem miroir_lien_vide_periode (k : ℕ) (r : ZMod (4 * k)) : -1 - r ≠ r :=
-  miroir_lien_vide (4 * k) ⟨2 * k, by ring⟩ r
+/-- (b) on their period 4k. -/
+theorem link_mirror_empty_period (k : ℕ) (r : ZMod (4 * k)) : -1 - r ≠ r :=
+  link_mirror_empty (4 * k) ⟨2 * k, by ring⟩ r
 
-/-- (c) Le +1 sépare les deux miroirs. -/
-theorem le_plus_un {R : Type*} [Ring R] (r : R) : -1 - r = (-r) - 1 := by abel
+/-- (c) The +1 separates the two mirrors. -/
+theorem the_plus_one {R : Type*} [Ring R] (r : R) : -1 - r = (-r) - 1 := by abel
 
 open YM.Lattice YM.Cells
 
-/-- Un site est fixé par la coupe site exactement quand sa coordonnée centrée est fixe. -/
-theorem raccord_site {n : Side} (C : Cut n) (h : C.kind = .site) (x : Site n) :
+/-- A site is fixed by the site cut exactly when its centred coordinate is fixed. -/
+theorem site_junction {n : Side} (C : Cut n) (h : C.kind = .site) (x : Site n) :
     C.reflect x = x ↔ -(x C.pos - C.baseLine) = x C.pos - C.baseLine := by
   have formule : C.reflect x C.pos - C.baseLine = -(x C.pos - C.baseLine) := by
     rw [C.reflect_here, h]
@@ -70,8 +71,8 @@ theorem raccord_site {n : Side} (C : Cut n) (h : C.kind = .site) (x : Site n) :
       exact sub_left_inj.mp (formule.trans hr)
     · exact C.reflect_there x ha
 
-/-- La coupe lien déplace chaque site, quelle que soit la ligne de base. -/
-theorem raccord_lien {n : Side} (C : Cut n) (h : C.kind = .link) (x : Site n) :
+/-- The link cut moves every site, whatever the base line. -/
+theorem link_junction {n : Side} (C : Cut n) (h : C.kind = .link) (x : Site n) :
     C.reflect x ≠ x := by
   have formule : C.reflect x C.pos - C.baseLine = -1 - (x C.pos - C.baseLine) := by
     rw [C.reflect_here, h]
@@ -79,13 +80,21 @@ theorem raccord_lien {n : Side} (C : Cut n) (h : C.kind = .link) (x : Site n) :
     ring
   intro hx
   rw [hx] at formule
-  exact miroir_lien_vide n.val ⟨C.half.val, C.even⟩ _ formule.symm
+  exact link_mirror_empty n.val ⟨C.half.val, C.even⟩ _ formule.symm
+
+-- French names kept as aliases (cited in the memoir and earlier documents).
+alias miroir_site_occupe := site_mirror_occupied
+alias miroir_lien_vide := link_mirror_empty
+alias miroir_lien_vide_periode := link_mirror_empty_period
+alias le_plus_un := the_plus_one
+alias raccord_site := site_junction
+alias raccord_lien := link_junction
 
 end Bastos.ARC.Etape26
 
-#print axioms Bastos.ARC.Etape26.miroir_site_occupe
-#print axioms Bastos.ARC.Etape26.miroir_lien_vide
-#print axioms Bastos.ARC.Etape26.miroir_lien_vide_periode
-#print axioms Bastos.ARC.Etape26.le_plus_un
-#print axioms Bastos.ARC.Etape26.raccord_site
-#print axioms Bastos.ARC.Etape26.raccord_lien
+#print axioms Bastos.ARC.Etape26.site_mirror_occupied
+#print axioms Bastos.ARC.Etape26.link_mirror_empty
+#print axioms Bastos.ARC.Etape26.link_mirror_empty_period
+#print axioms Bastos.ARC.Etape26.the_plus_one
+#print axioms Bastos.ARC.Etape26.site_junction
+#print axioms Bastos.ARC.Etape26.link_junction

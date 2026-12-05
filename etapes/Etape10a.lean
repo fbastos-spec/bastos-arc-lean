@@ -1,31 +1,32 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
-Formalisation assistée : Claude (Anthropic) et OpenAI Codex ; compilation Lean 4.32.0, Mathlib 81a5d257.
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+Compiled with Lean 4.32.0, Mathlib 81a5d257.
 -/
 /-
-  Étape 10a du plan : un noyau continu sur un compact s'approche uniformément par des
-  sommes finies de produits u(x) · v(y).
-  Filipe Bastos, corpus ARC, 3 décembre 2026, CC BY 4.0.
+  Step 10a of the plan: a continuous kernel on a compact set is uniformly approached by
+  finite sums of products u(x) · v(y).
+  Filipe Bastos, ARC corpus, 3 December 2026, CC BY 4.0.
   Lean 4.32, Mathlib 81a5d257.
 
-  Argument (Stone-Weierstrass complexe, d'après l'inventaire de Sol).
-  1. Sur X × Y compact, les fonctions de la forme Σ_j u_j(x) v_j(y), avec u_j et v_j continues,
-     forment une sous-algèbre de C(X × Y, ℂ), stable par conjugaison et contenant les constantes.
-  2. Elle sépare les points : deux points distincts diffèrent sur X ou sur Y, et une fonction
-     continue de x seul (ou de y seul) les sépare (espaces compacts séparés : il suffit que les
-     fonctions continues séparent les points, ce qui vaut sur un compact métrisable ou plus
-     généralement complètement régulier).
-  3. Par `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints`, sa clôture
-     est tout l'espace : tout noyau continu est limite uniforme de telles sommes.
+  Argument (complex Stone-Weierstrass, from Sol's inventory).
+  1. On compact X × Y, the functions of the form Σ_j u_j(x) v_j(y), with u_j and v_j continuous,
+     form a subalgebra of C(X × Y, ℂ), stable under conjugation and containing the constants.
+  2. It separates points: two distinct points differ on X or on Y, and a continuous
+     function of x alone (or of y alone) separates them (compact Hausdorff spaces: it suffices that
+     continuous functions separate points, which holds on a compact metrisable space or, more
+     generally, a completely regular one).
+  3. By `ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints`, its closure
+     is the whole space: every continuous kernel is a uniform limit of such sums.
 -/
 import Mathlib
 
 noncomputable section
 namespace Bastos.ARC.Etape10a
 
-private theorem separe_points {Z : Type*} [TopologicalSpace Z] [CompactSpace Z] [T2Space Z]
+private theorem separates_points {Z : Type*} [TopologicalSpace Z] [CompactSpace Z] [T2Space Z]
     {z z' : Z} (hne : z ≠ z') : ∃ f : C(Z, ℂ), f z ≠ f z' := by
   obtain ⟨r, h0, h1, _⟩ := exists_continuous_zero_one_of_isClosed
     (isClosed_singleton (x := z)) (isClosed_singleton (x := z')) (Set.disjoint_singleton.mpr hne)
@@ -34,9 +35,9 @@ private theorem separe_points {Z : Type*} [TopologicalSpace Z] [CompactSpace Z] 
   rw [h0 (Set.mem_singleton z), h1 (Set.mem_singleton z')]
   norm_num
 
-/-- Tout noyau continu sur un produit de compacts s'approche à ε près, uniformément, par une
-    somme finie de produits u(x) · v(y). -/
-theorem approche_par_produits {X Y : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+/-- Every continuous kernel on a product of compact sets is approached within ε, uniformly, by a
+    finite sum of products u(x) · v(y). -/
+theorem approx_by_products {X Y : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
     [TopologicalSpace Y] [CompactSpace Y] [T2Space Y]
     (k : C(X × Y, ℂ)) (ε : ℝ) (hε : 0 < ε) :
     ∃ (m : ℕ) (u : Fin m → C(X, ℂ)) (v : Fin m → C(Y, ℂ)),
@@ -80,10 +81,10 @@ theorem approche_par_produits {X Y : Type*} [TopologicalSpace X] [CompactSpace X
     rintro ⟨x, y⟩ ⟨x', y'⟩ hne
     by_cases hx : x = x'
     · have hy : y ≠ y' := fun h => hne (Prod.ext hx h)
-      obtain ⟨v, hv⟩ := separe_points hy
+      obtain ⟨v, hv⟩ := separates_points hy
       let f : C(X × Y, ℂ) := ⟨fun p => v p.2, v.continuous.comp continuous_snd⟩
       exact ⟨_, ⟨f, single f 1 v (by simp [f]), rfl⟩, hv⟩
-    · obtain ⟨u, hu⟩ := separe_points hx
+    · obtain ⟨u, hu⟩ := separates_points hx
       let f : C(X × Y, ℂ) := ⟨fun p => u p.1, u.continuous.comp continuous_fst⟩
       exact ⟨_, ⟨f, single f u 1 (by simp [f]), rfl⟩, hu⟩
   have hk : k ∈ closure (A : Set C(X × Y, ℂ)) := by
@@ -97,6 +98,10 @@ theorem approche_par_produits {X Y : Type*} [TopologicalSpace X] [CompactSpace X
   rw [← hsum x y]
   exact ((k - f).norm_coe_le_norm (x, y)).trans (by simpa only [dist_eq_norm] using hdist.le)
 
+-- French names kept as aliases (cited in the memoir and earlier documents).
+alias separe_points := separates_points
+alias approche_par_produits := approx_by_products
+
 end Bastos.ARC.Etape10a
 
-#print axioms Bastos.ARC.Etape10a.approche_par_produits
+#print axioms Bastos.ARC.Etape10a.approx_by_products

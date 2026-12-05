@@ -1,29 +1,30 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
-Formalisation assistée : Claude (Anthropic) et OpenAI Codex ; compilation Lean 4.32.0, Mathlib 81a5d257.
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+Compiled with Lean 4.32.0, Mathlib 81a5d257.
 -/
 /-
-  Étape 32 du plan : la fermeture à 9, leur quatrième axe, et leur carré.
-  Filipe Bastos, corpus ARC, 3 décembre 2026, CC BY 4.0.
-  Dépôt yang-mills-group/OpenAI-YM-20261028, révision 3456e5e, Lean 4.32.
+  Step 32 of the plan: the closure at 9, their fourth axis, and their square.
+  Filipe Bastos, ARC corpus, 3 December 2026, CC BY 4.0.
+  Repository yang-mills-group/OpenAI-YM-20261028, revision 3456e5e, Lean 4.32.
 
-  Sources dans le corpus : Fourier est un ARC (v0.6, 10 nov. 2026), Th 2.1 (les rangées
-  ×1 à ×8 font 1 à 8 tours de l'anneau, ×9 est immobile) et É 1b.2 (le cercle relu dans la
-  langue de la droite). L'auteur, 3 décembre 2026 : « la limite du 3D est 9, la fermeture ».
+  Sources in the corpus: Fourier est un ARC (v0.6, 10 Nov. 2026), Th 2.1 (the rows
+  ×1 to ×8 make 1 to 8 turns of the ring, ×9 is still) and É 1b.2 (the circle reread in the
+  language of the line). The author, 3 December 2026: « the limit of 3D is 9, the closure ».
 
-  Ce que Lean montre, sans hypothèse ajoutée :
-  1. Sur l'anneau de neuf, les harmoniques 1 à 8 tournent (`harmonique_tourne`) et la
-     neuvième est immobile en tout point (`neuvieme_immobile`). La fermeture est un 9 qui
-     ne bouge pas.
-  2. Leur temps est la coordonnée `Fin.last 3`, l'axe posé après les trois
-     (`temps_apres_les_trois`), et leur bande ne lit que cet axe : deux points de même
-     temps sont ensemble dedans ou dehors, quelles que soient leurs trois coordonnées
-     d'espace (`bande_ne_lit_que_le_temps`).
-  3. Leur mesure spectrale est un carré : multiplier un état par une phase |c| = 1 ne
-     change pas sa mesure (`phase_effacee`). C'est l'étape 22 (le carré jette le bit) sur
-     leur propre `EnergyMomentumMeasure`.
+  What Lean shows, with no added hypothesis:
+  1. On the ring of nine, harmonics 1 to 8 turn (`harmonic_turns`) and the
+     ninth is still at every point (`ninth_still`). The closure is a 9 that
+     does not move.
+  2. Their time is the coordinate `Fin.last 3`, the axis placed after the three
+     (`time_after_the_three`), and their band reads only that axis: two points with the same
+     time are together inside or outside, whatever their three space
+     coordinates (`band_reads_only_time`).
+  3. Their spectral measure is a square: multiplying a state by a phase |c| = 1 does not
+     change its measure (`phase_erased`). This is step 22 (the square drops the bit) on
+     their own `EnergyMomentumMeasure`.
 -/
 import BastosARC
 import Etape31
@@ -33,17 +34,17 @@ namespace Bastos.ARC.Etape32
 open YangMills YangMills.ARC.Direct MeasureTheory Complex
 open scoped ComplexConjugate
 
-/-! ### 1. L'anneau de neuf : huit harmoniques tournent, la neuvième est la fermeture -/
+/-! ### 1. The ring of nine: eight harmonics turn, the ninth is the closure -/
 
-/-- La neuvième harmonique est immobile : elle vaut 1 en chaque pas de l'anneau. -/
-theorem neuvieme_immobile (n : ℤ) :
+/-- The ninth harmonic is still: it equals 1 at every step of the ring. -/
+theorem ninth_still (n : ℤ) :
     Complex.exp (2 * Real.pi * I * (9 * n) / 9) = 1 := by
   have h : 2 * Real.pi * I * (9 * n) / 9 = n * (2 * Real.pi * I) := by ring
   rw [h]
   exact Complex.exp_int_mul_two_pi_mul_I n
 
-/-- Les harmoniques 1 à 8 tournent : au premier pas, aucune ne revient sur elle-même. -/
-theorem harmonique_tourne (a : ℕ) (h1 : 1 ≤ a) (h8 : a ≤ 8) :
+/-- Harmonics 1 to 8 turn: at the first step, none returns onto itself. -/
+theorem harmonic_turns (a : ℕ) (h1 : 1 ≤ a) (h8 : a ≤ 8) :
     Complex.exp (2 * Real.pi * I * a / 9) ≠ 1 := by
   rw [Ne, Complex.exp_eq_one_iff]
   rintro ⟨n, hn⟩
@@ -57,26 +58,26 @@ theorem harmonique_tourne (a : ℕ) (h1 : 1 ≤ a) (h8 : a ≤ 8) :
   have h4 : (a : ℤ) = 9 * n := by exact_mod_cast h3
   omega
 
-/-! ### 2. Leur temps : l'axe après les trois -/
+/-! ### 2. Their time: the axis after the three -/
 
-/-- Leur axe du temps est le quatrième, d'indice 3, posé après les trois axes d'espace. -/
-theorem temps_apres_les_trois : (timeAxis : Fin 4).val = 3 := rfl
+/-- Their time axis is the fourth, of index 3, placed after the three space axes. -/
+theorem time_after_the_three : (timeAxis : Fin 4).val = 3 := rfl
 
-/-- Leur `time` est la lecture de cette seule coordonnée. -/
-theorem temps_est_le_dernier_axe (x : Spacetime) : time x = x (Fin.last 3) := rfl
+/-- Their `time` is the reading of that single coordinate. -/
+theorem time_is_last_axis (x : Spacetime) : time x = x (Fin.last 3) := rfl
 
-/-- Leur bande ne lit que le temps : les trois coordonnées d'espace n'y entrent pas. -/
-theorem bande_ne_lit_que_le_temps (Δ : ℝ) (p q : Spacetime) (h : time p = time q) :
-    p ∈ bande Δ ↔ q ∈ bande Δ := by
+/-- Their band reads only time: the three space coordinates do not enter it. -/
+theorem band_reads_only_time (Δ : ℝ) (p q : Spacetime) (h : time p = time q) :
+    p ∈ band Δ ↔ q ∈ band Δ := by
   show (0 < time p ∧ time p < Δ) ↔ (0 < time q ∧ time q < Δ)
   rw [h]
 
-/-! ### 3. Leur mesure spectrale est un carré : la phase est jetée -/
+/-! ### 3. Their spectral measure is a square: the phase is thrown away -/
 
 variable {H : HilbertSpace} {L : FieldLabels}
 
-/-- Pour toute phase |c| = 1, l'état c·v et l'état v ont la même mesure spectrale. -/
-theorem phase_effacee (T : WightmanTheory H L) (v : H.carrier) (c : ℂ) (hc : ‖c‖ = 1) :
+/-- For every phase |c| = 1, the state c·v and the state v have the same spectral measure. -/
+theorem phase_erased (T : WightmanTheory H L) (v : H.carrier) (c : ℂ) (hc : ‖c‖ = 1) :
     T.energyMomentum.diagonal (c • v) = T.energyMomentum.diagonal v := by
   ext B hB
   have h1 := T.energyMomentum.diagonalIdentity hB (c • v)
@@ -91,25 +92,35 @@ theorem phase_effacee (T : WightmanTheory H L) (v : H.carrier) (c : ℂ) (hc : �
   rw [measureReal_def, measureReal_def] at hR
   exact (ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _) (measure_ne_top _ _)).mp hR
 
-/-! ### La réunion -/
+/-! ### The union -/
 
-structure LaFermetureEtLeurCarre : Prop where
-  neuvieme_immobile : ∀ n : ℤ, Complex.exp (2 * Real.pi * I * (9 * n) / 9) = 1
-  huit_tournent : ∀ a : ℕ, 1 ≤ a → a ≤ 8 → Complex.exp (2 * Real.pi * I * a / 9) ≠ 1
-  temps_apres_les_trois : (timeAxis : Fin 4).val = 3
-  bande_ne_lit_que_le_temps : ∀ (Δ : ℝ) (p q : Spacetime),
-    time p = time q → (p ∈ bande Δ ↔ q ∈ bande Δ)
+structure TheClosureAndTheirSquare : Prop where
+  ninth_still : ∀ n : ℤ, Complex.exp (2 * Real.pi * I * (9 * n) / 9) = 1
+  eight_turn : ∀ a : ℕ, 1 ≤ a → a ≤ 8 → Complex.exp (2 * Real.pi * I * a / 9) ≠ 1
+  time_after_the_three : (timeAxis : Fin 4).val = 3
+  band_reads_only_time : ∀ (Δ : ℝ) (p q : Spacetime),
+    time p = time q → (p ∈ band Δ ↔ q ∈ band Δ)
 
-theorem la_fermeture_et_leur_carre : LaFermetureEtLeurCarre where
-  neuvieme_immobile := neuvieme_immobile
-  huit_tournent := harmonique_tourne
-  temps_apres_les_trois := temps_apres_les_trois
-  bande_ne_lit_que_le_temps := bande_ne_lit_que_le_temps
+theorem the_closure_and_their_square : TheClosureAndTheirSquare where
+  ninth_still := ninth_still
+  eight_turn := harmonic_turns
+  time_after_the_three := time_after_the_three
+  band_reads_only_time := band_reads_only_time
+
+-- French names kept as aliases (cited in the memoir and earlier documents).
+alias neuvieme_immobile := ninth_still
+alias harmonique_tourne := harmonic_turns
+alias temps_apres_les_trois := time_after_the_three
+alias temps_est_le_dernier_axe := time_is_last_axis
+alias bande_ne_lit_que_le_temps := band_reads_only_time
+alias phase_effacee := phase_erased
+alias LaFermetureEtLeurCarre := TheClosureAndTheirSquare
+alias la_fermeture_et_leur_carre := the_closure_and_their_square
 
 end Bastos.ARC.Etape32
 
-#print axioms Bastos.ARC.Etape32.neuvieme_immobile
-#print axioms Bastos.ARC.Etape32.harmonique_tourne
-#print axioms Bastos.ARC.Etape32.bande_ne_lit_que_le_temps
-#print axioms Bastos.ARC.Etape32.phase_effacee
-#print axioms Bastos.ARC.Etape32.la_fermeture_et_leur_carre
+#print axioms Bastos.ARC.Etape32.ninth_still
+#print axioms Bastos.ARC.Etape32.harmonic_turns
+#print axioms Bastos.ARC.Etape32.band_reads_only_time
+#print axioms Bastos.ARC.Etape32.phase_erased
+#print axioms Bastos.ARC.Etape32.the_closure_and_their_square

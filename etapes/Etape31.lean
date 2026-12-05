@@ -1,13 +1,14 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
-Formalisation assistée : Claude (Anthropic) et OpenAI Codex ; compilation Lean 4.32.0, Mathlib 81a5d257.
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+Compiled with Lean 4.32.0, Mathlib 81a5d257.
 -/
 /-
-  Étape 31 du corpus ARC de Filipe Bastos.
-  La mesure spectrale du vide normalisé est la masse de Dirac en 0.
-  Dépôt OpenAI-YM-20261028, révision 3456e5e, Lean 4.32.0.
+  Step 31 of the ARC corpus of Filipe Bastos.
+  The spectral measure of the normalised vacuum is the Dirac mass at 0.
+  Repository OpenAI-YM-20261028, revision 3456e5e, Lean 4.32.0.
 -/
 import Etape30
 
@@ -18,8 +19,8 @@ open YangMills MeasureTheory YangMills.ARC.Direct
 
 variable {H : HilbertSpace} {L : FieldLabels}
 
-/-- Toute la masse spectrale du vide normalisé se trouve en 0 de l’espace énergie-impulsion. -/
-theorem mesure_vide_eq_dirac (T : WightmanTheory H L)
+/-- The whole spectral mass of the normalised vacuum lies at 0 of energy-momentum space. -/
+theorem vacuum_measure_eq_dirac (T : WightmanTheory H L)
     (h0 : T.W0) (h1 : T.W1) (h2 : T.W2) :
     T.energyMomentum.diagonal T.fields.vacuum.1 = Measure.dirac (0 : Spacetime) := by
   let Ω := T.fields.vacuum.1
@@ -30,27 +31,32 @@ theorem mesure_vide_eq_dirac (T : WightmanTheory H L)
   change T.energyMomentum.diagonal Ω = _
   apply Measure.ext_of_charFun
   funext x
-  rw [Bastos.ARC.Etape30.vide_ne_bouge_pas T h0 Ω hinv x, h0.spectralRepresentation, hinv,
+  rw [Bastos.ARC.Etape30.vacuum_does_not_move T h0 Ω hinv x, h0.spectralRepresentation, hinv,
     inner_self_eq_norm_sq_to_K, show ‖Ω‖ = 1 from h1.domain.normalizedVacuum]
   simp [charFun_dirac]
 
-/-- L’origine porte une masse exactement égale à un. -/
-theorem masse_vide_au_siege (T : WightmanTheory H L)
+/-- The origin carries a mass exactly equal to one. -/
+theorem vacuum_mass_at_seat (T : WightmanTheory H L)
     (h0 : T.W0) (h1 : T.W1) (h2 : T.W2) :
     (T.energyMomentum.diagonal T.fields.vacuum.1) ({0} : Set Spacetime) = 1 := by
-  rw [mesure_vide_eq_dirac T h0 h1 h2]
+  rw [vacuum_measure_eq_dirac T h0 h1 h2]
   simp
 
-/-- Toute bande ouverte au-dessus du siège a mesure nulle pour le vide. -/
-theorem masse_vide_dans_bande (T : WightmanTheory H L)
+/-- Every open band above the seat has measure zero for the vacuum. -/
+theorem vacuum_mass_in_band (T : WightmanTheory H L)
     (h0 : T.W0) (h1 : T.W1) (h2 : T.W2) (Δ : ℝ) :
-    (T.energyMomentum.diagonal T.fields.vacuum.1) (bande Δ) = 0 := by
-  rw [mesure_vide_eq_dirac T h0 h1 h2]
-  have h : (0 : Spacetime) ∉ bande Δ := Bastos.ARC.Etape30.siege_hors_bande Δ 0 rfl
-  simp [Measure.dirac_apply' _ (bande_ouverte Δ).measurableSet, h]
+    (T.energyMomentum.diagonal T.fields.vacuum.1) (band Δ) = 0 := by
+  rw [vacuum_measure_eq_dirac T h0 h1 h2]
+  have h : (0 : Spacetime) ∉ band Δ := Bastos.ARC.Etape30.seat_off_band Δ 0 rfl
+  simp [Measure.dirac_apply' _ (band_open Δ).measurableSet, h]
+
+-- French names kept as aliases (cited in the memoir and earlier documents).
+alias mesure_vide_eq_dirac := vacuum_measure_eq_dirac
+alias masse_vide_au_siege := vacuum_mass_at_seat
+alias masse_vide_dans_bande := vacuum_mass_in_band
 
 end Bastos.ARC.Etape31
 
-#print axioms Bastos.ARC.Etape31.mesure_vide_eq_dirac
-#print axioms Bastos.ARC.Etape31.masse_vide_au_siege
-#print axioms Bastos.ARC.Etape31.masse_vide_dans_bande
+#print axioms Bastos.ARC.Etape31.vacuum_measure_eq_dirac
+#print axioms Bastos.ARC.Etape31.vacuum_mass_at_seat
+#print axioms Bastos.ARC.Etape31.vacuum_mass_in_band

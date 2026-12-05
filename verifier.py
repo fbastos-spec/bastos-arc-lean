@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompile les sources ARC avec les dépendances externes du dépôt épinglé."""
+"""Recompile the ARC sources against the external dependencies of the pinned repository."""
 import argparse
 import graphlib
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -12,9 +12,9 @@ import tempfile
 racine = Path(__file__).resolve().parent
 cli = argparse.ArgumentParser(description=__doc__)
 cli.add_argument("depot", type=Path)
-cli.add_argument("--preparer", action="store_true", help="construire au préalable les modules externes avec Lake")
-cli.add_argument("--sortie", type=Path, help="dossier neuf où écrire objets et journaux")
-cli.add_argument("--jobs", type=int, default=2, choices=range(1, 9), help="nombre de compilations simultanées")
+cli.add_argument("--preparer", action="store_true", help="build the external modules with Lake first")
+cli.add_argument("--sortie", type=Path, help="new folder for objects and logs")
+cli.add_argument("--jobs", type=int, default=2, choices=range(1, 9), help="number of simultaneous compilations")
 args = cli.parse_args()
 repo = args.depot.resolve()
 
@@ -22,11 +22,11 @@ def commande(*argv):
     return subprocess.check_output(argv, cwd=repo, text=True).strip()
 
 if commande("git", "rev-parse", "HEAD") != "3456e5e75cf8d4cd558955a5c7638fba2d68f464":
-    raise SystemExit("Révision du dépôt différente de celle du mémoire.")
+    raise SystemExit("Repository revision differs from the one of the memoir.")
 if not commande("lake", "env", "lean", "--version").startswith("Lean (version 4.32.0,"):
-    raise SystemExit("Lean 4.32.0 requis.")
+    raise SystemExit("Lean 4.32.0 required.")
 if not commande("git", "-C", ".lake/packages/mathlib", "rev-parse", "HEAD").startswith("81a5d257"):
-    raise SystemExit("Révision Mathlib différente de celle du mémoire.")
+    raise SystemExit("Mathlib revision differs from the one of the memoir.")
 
 dossiers = ["appui", "etapes", "complements"]
 sources = {f.stem: f for d in dossiers for f in (racine/d).glob("*.lean")}
@@ -38,7 +38,7 @@ if args.preparer:
 out = args.sortie.resolve() if args.sortie else Path(tempfile.mkdtemp(prefix="arc-lean-"))
 if args.sortie:
     out.mkdir(parents=True, exist_ok=False)
-print("Résultats :", out, flush=True)
+print("Results:", out, flush=True)
 env = os.environ.copy()
 env["LEAN_PATH"] = str(out) + os.pathsep + commande("lake", "env", "printenv", "LEAN_PATH")
 lean = commande("lake", "env", "which", "lean")
@@ -51,7 +51,7 @@ def compiler(n):
                           cwd=repo, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     (out/(n+".log")).write_text(proc.stdout)
     if proc.returncode:
-        raise SystemExit(proc.stdout or f"Échec : {n}")
+        raise SystemExit(proc.stdout or f"Failure: {n}")
 graph = graphlib.TopologicalSorter({n: [d for d in imports[n] if d in sources] for n in sources})
 graph.prepare()
 with ThreadPoolExecutor(max_workers=args.jobs) as pool:
@@ -64,11 +64,11 @@ with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             future.result()
             graph.done(n)
             fini.add(n)
-print(f"{len(fini)} modules compilés.", flush=True)
+print(f"{len(fini)} modules compiled.", flush=True)
 
 noms = [l.strip() for l in (racine/"controle_noms.txt").read_text().splitlines() if l.strip()]
 if len(set(noms)) != len(noms) or len(noms) < 115:
-    raise SystemExit("Liste de contrôle incomplète.")
+    raise SystemExit("Incomplete control list.")
 requete = out/"Controle.lean"
 requete.write_text("".join(f"import {n}\n" for n in sorted(sources))
                    + "".join(f"#print axioms {n}\n" for n in noms))
@@ -85,10 +85,10 @@ for m in re.finditer(r"'([^']+)' does not depend on any axioms", texte):
     resultats[m[1]] = set()
 if set(resultats) != set(noms):
     manquants = sorted(set(noms) - set(resultats))
-    raise SystemExit("Contrôle incomplet. Noms sans réponse : " + ", ".join(manquants)
+    raise SystemExit("Incomplete check. Names without answer: " + ", ".join(manquants)
                      + "\n" + proc.stdout[-4000:])
 autorises = {"propext", "Classical.choice", "Quot.sound"}
 for nom, axiomes in resultats.items():
     if axiomes - autorises:
-        raise SystemExit(f"{nom} utilise des axiomes supplémentaires : {axiomes - autorises}")
-print(f"{len(resultats)} déclarations contrôlées.")
+        raise SystemExit(f"{nom} uses additional axioms: {axiomes - autorises}")
+print(f"{len(resultats)} declarations checked.")

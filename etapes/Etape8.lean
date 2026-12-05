@@ -1,23 +1,24 @@
 /-
 Copyright (c) 2026 Filipe Bastos. Released under the CC BY 4.0 license.
 Authors: Filipe Bastos
-Bastos.ARC · Architecture de la Cohérence Relationnelle · https://bastosfilipe.com
-Formalisation assistée : Claude (Anthropic) et OpenAI Codex ; compilation Lean 4.32.0, Mathlib 81a5d257.
+Bastos.ARC · Architecture of Relational Coherence · https://bastosfilipe.com
+ORCID 0009-0003-6671-1323 · Lean formalisation with Claude (Anthropic) and OpenAI Codex.
+Compiled with Lean 4.32.0, Mathlib 81a5d257.
 -/
 /-
-  Étape 8 du plan : la norme d'un opérateur à noyau est au plus le maximum du noyau.
-  Filipe Bastos, corpus ARC, 3 décembre 2026, CC BY 4.0.
-  Lean 4.32, Mathlib 81a5d257 (révision 3456e5e du dépôt).
+  Step 8 of the plan: the norm of a kernel operator is at most the maximum of the kernel.
+  Filipe Bastos, ARC corpus, 3 December 2026, CC BY 4.0.
+  Lean 4.32, Mathlib 81a5d257 (repository revision 3456e5e).
 
-  À quoi sert cette étape : à l'étape 10, on approchera le noyau `heat` par des noyaux de
-  rang fini. Cette inégalité, appliquée à la différence des deux noyaux, dira que les
-  opérateurs se rapprochent en norme.
+  What this step is for: at step 10, the kernel `heat` will be approached by finite-rank
+  kernels. This inequality, applied to the difference of the two kernels, will say that the
+  operators get close in norm.
 
-  Argument (la même voie que l'étape 6, avec une borne M au lieu de 1).
-  1. Pour tout x : ‖∫ k x y · f y dμ‖ ≤ M · ∫ ‖f‖ dμ ≤ M · ‖f‖₂, puisque μ est une
-     mesure de probabilité (Cauchy-Schwarz).
-  2. Une fonction bornée en tout point par M · ‖f‖₂, sur une mesure de probabilité, a une
-     norme L² au plus M · ‖f‖₂.
+  Argument (same route as step 6, with a bound M instead of 1).
+  1. For every x: ‖∫ k x y · f y dμ‖ ≤ M · ∫ ‖f‖ dμ ≤ M · ‖f‖₂, since μ is a
+     probability measure (Cauchy-Schwarz).
+  2. A function bounded at every point by M · ‖f‖₂, on a probability measure, has
+     L² norm at most M · ‖f‖₂.
 -/
 import Mathlib
 
@@ -25,9 +26,9 @@ noncomputable section
 namespace Bastos.ARC.Etape8
 open MeasureTheory
 
-/-- L'action d'un noyau borné par M sur une mesure de probabilité a une norme L²
-    au plus M fois celle de f. -/
-theorem norme_noyau_le {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+/-- The action of a kernel bounded by M on a probability measure has L² norm
+    at most M times that of f. -/
+theorem kernel_norm_le {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
     (k : X → X → ℂ) (hk : StronglyMeasurable (Function.uncurry k))
     (M : ℝ) (hM0 : 0 ≤ M) (hM : ∀ x y, ‖k x y‖ ≤ M) (f : Lp ℂ 2 μ) :
     eLpNorm (fun x => ∫ y, k x y * f y ∂μ) 2 μ ≤ ENNReal.ofReal M * ‖f‖ₑ := by
@@ -57,6 +58,9 @@ theorem norme_noyau_le {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProba
       _ ≤ _ := mul_le_mul_right hL1 _
   simpa using (eLpNorm_le_of_ae_enorm_bound (μ := μ) (p := 2) (Filter.Eventually.of_forall bound))
 
+-- French names kept as aliases (cited in the memoir and earlier documents).
+alias norme_noyau_le := kernel_norm_le
+
 end Bastos.ARC.Etape8
 
-#print axioms Bastos.ARC.Etape8.norme_noyau_le
+#print axioms Bastos.ARC.Etape8.kernel_norm_le
